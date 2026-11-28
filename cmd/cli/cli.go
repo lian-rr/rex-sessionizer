@@ -5,14 +5,15 @@ import (
 )
 
 type CLI struct {
-	Config ConfigCommand `cmd:"" help:"Manage persistent configuration."`
-	Scan   ScanCommand   `cmd:"" help:"Discover projects and update the cache."`
-	List   ListCommand   `cmd:"" help:"List directories in the project cache."`
+	Version kong.VersionFlag `name:"version" help:"Print version information and quit."`
+	Config  ConfigCommand    `cmd:"" help:"Manage persistent configuration."`
+	Scan    ScanCommand      `cmd:"" help:"Discover projects and update the cache."`
+	List    ListCommand      `cmd:"" help:"List directories in the project cache."`
 }
 
-func Start() {
+func Start(version string) {
 	var cli CLI
-	ctx := kong.Parse(&cli, kong.Name("res"), kong.Description("Rex project sessionizer"))
+	ctx := kong.Parse(&cli, kong.Name("res"), kong.Description("Rex project sessionizer"), kong.Vars{"version": version})
 	if err := ctx.Validate(); err != nil {
 		ctx.Fatalf("%s", err)
 	}

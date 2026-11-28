@@ -2,13 +2,27 @@
 
 Rex Sessionizer provides the `res` CLI and a Rex Lua plugin for discovering project directories and opening them as Rex sessions.
 
-## Install from a checkout
+## Install
 
-The installer builds the CLI locally and installs the Rex integration:
+Install the latest release with the CLIO-style curl installer:
+
+```sh
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/lian-rr/rex-sessionizer/releases/latest/download/rex-sessionizer-installer.sh | sh -s --
+```
+
+Pin a release:
+
+```sh
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/lian-rr/rex-sessionizer/releases/latest/download/rex-sessionizer-installer.sh | sh -s -- --version v0.1.0
+```
+
+For development or local source installation, run the checked-out installer:
 
 ```sh
 ./install.sh
 ```
+
+The source installer builds locally. The remote installer downloads a platform-specific release archive and verifies its SHA-256 checksum before installation.
 
 Defaults:
 
