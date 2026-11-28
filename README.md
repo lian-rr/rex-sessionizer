@@ -26,9 +26,11 @@ The source installer builds locally. The remote installer downloads a platform-s
 
 Defaults:
 
-- CLI: `~/.rex-sessionizer/bin/res`
-- Lua module: `~/.local/share/rex-sessionizer/lua/rex-sessionizer/init.lua`
-- Rex plugin: `~/.config/rex/plugins/rex-sessionizer.lua`
+| Component | Default path |
+| --- | --- |
+| CLI | `~/.rex-sessionizer/bin/res` |
+| Lua module | `~/.local/share/rex-sessionizer/lua/rex-sessionizer/init.lua` |
+| Rex plugin | `~/.config/rex/plugins/rex-sessionizer.lua` |
 
 Use `--no-modify-path` to leave shell profiles unchanged, `--no-rex-config` to install only the CLI, or override destinations with `--install-dir` and `--data-dir`.
 
