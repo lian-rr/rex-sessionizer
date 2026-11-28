@@ -141,7 +141,7 @@ local function session_label(path, projects)
     end
   end
   if not duplicate then
-    return base
+    return "res:" .. base
   end
   local relative = nil
   for _, project in ipairs(projects) do
@@ -151,9 +151,9 @@ local function session_label(path, projects)
     end
   end
   if relative ~= nil and relative ~= "" and relative ~= "." then
-    return relative:gsub("/", "-")
+    return "res:" .. relative:gsub("/", "-")
   end
-  return base
+  return "res:" .. base
 end
 
 local function session_list()
@@ -170,16 +170,9 @@ local function session_list()
   return result
 end
 
-local function session_path(session)
-  if type(session) ~= "table" then
-    return nil
-  end
-  return session.path or session.cwd or session.directory
-end
-
-local function find_session(path)
+local function find_session(label)
   for _, session in ipairs(session_list()) do
-    if session_path(session) == path then
+    if type(session) == "table" and session.label == label then
       return session
     end
   end
@@ -241,9 +234,11 @@ function M.select_project(path, projects)
   if project == nil then
     error("rex-sessionizer: path is not in the project cache: " .. canonical, 0)
   end
-  local session = find_session(canonical)
+  local project_list = projects or load_cache()
+  local label = session_label(canonical, project_list)
+  local session = find_session(label)
   if session == nil then
-    session = create_session(canonical, session_label(canonical, projects or load_cache()))
+    session = create_session(canonical, label)
   end
   return select_session(session)
 end
