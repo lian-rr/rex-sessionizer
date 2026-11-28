@@ -21,6 +21,10 @@ rex = {
     actions[spec.name] = spec
   end,
   exec = exec,
+  call = function(method)
+    assert(method == "session.list")
+    return { sessions = {} }
+  end,
   json = {
     decode = function()
       return { projects = {} }

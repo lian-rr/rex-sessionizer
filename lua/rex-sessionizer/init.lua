@@ -156,7 +156,10 @@ local function session_label(path, projects)
 end
 
 local function session_list()
-  local result = rex.session.list({})
+  local result, err = rex.call("session.list")
+  if result == nil then
+    error("rex-sessionizer: cannot list sessions: " .. tostring(err), 0)
+  end
   if type(result) ~= "table" then
     return {}
   end
@@ -183,7 +186,8 @@ local function find_session(path)
 end
 
 local function select_session(session)
-  local result, err = rex.session.select({ session_id = session.id or session.session_id or session.name })
+  local session_id = session.id or session.session_id or session.name
+  local result, err = rex.client.queue("session.select", { session_id = session_id })
   if result == nil and err ~= nil then
     error("rex-sessionizer: cannot select session: " .. tostring(err), 0)
   end
@@ -191,11 +195,18 @@ local function select_session(session)
 end
 
 local function create_session(path, name)
-  local session, err = rex.session.create({ name = name, path = path, cwd = path })
-  if session == nil then
+  local layout = rex.layout.block({
+    flavor = "com.superlogical.terminal.shell",
+    options = { cwd = path },
+  })
+  local result, err = rex.call("session.create", {
+    label = name,
+    initial_windows = { { layout = layout } },
+  })
+  if result == nil then
     error("rex-sessionizer: cannot create session: " .. tostring(err), 0)
   end
-  return session
+  return result
 end
 
 function M.load_projects()
