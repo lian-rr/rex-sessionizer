@@ -43,7 +43,7 @@ jobs:
           CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=$version" -o "$staging/rex-sessionizer/res" ./cmd
           cp lua/rex-sessionizer/init.lua "$staging/rex-sessionizer/lua/rex-sessionizer/init.lua"
           tar -czf "rex-sessionizer-${{ matrix.target }}.tar.gz" -C "$staging/rex-sessionizer" res lua
-          shasum -a 256 "rex-sessionizer-${{ matrix.target }}.tar.gz" > "rex-sessionizer-${{ matrix.target }}.tar.gz.sha256"
+          sha256sum "rex-sessionizer-${{ matrix.target }}.tar.gz" > "rex-sessionizer-${{ matrix.target }}.tar.gz.sha256"
           if [ "${{ matrix.target }}" = "darwin-arm64" ]; then
             cp install.sh rex-sessionizer-installer.sh
           fi

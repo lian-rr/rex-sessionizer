@@ -39,7 +39,7 @@ rex config check
 rex config reload
 ```
 
-The installer is currently source-based. Release archive downloads and checksum verification will be added when release artifacts exist.
+Release installs download a platform-specific archive and verify its SHA-256 checksum. Source installs build locally from the checkout.
 
 ## Configure and scan
 

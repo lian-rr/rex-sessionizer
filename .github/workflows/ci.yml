@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26'
+      - name: Install Lua
+        run: sudo apt-get update && sudo apt-get install --yes lua5.4
+      - name: Run Go tests
+        run: go test ./...
+      - name: Check Lua
+        run: |
+          luac5.4 -p lua/rex-sessionizer/init.lua tests/rex_sessionizer_test.lua
+          lua5.4 tests/rex_sessionizer_test.lua
+      - name: Check installer
+        run: sh -n install.sh
