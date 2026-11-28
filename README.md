@@ -26,11 +26,11 @@ The source installer builds locally. The remote installer downloads a platform-s
 
 Defaults:
 
-| Component | Default path |
-| --- | --- |
-| CLI | `~/.rex-sessionizer/bin/res` |
+| Component  | Default path                                                  |
+| ---------- | ------------------------------------------------------------- |
+| CLI        | `~/.rex-sessionizer/bin/res`                                  |
 | Lua module | `~/.local/share/rex-sessionizer/lua/rex-sessionizer/init.lua` |
-| Rex plugin | `~/.config/rex/plugins/rex-sessionizer.lua` |
+| Rex plugin | `~/.config/rex/plugins/rex-sessionizer.lua`                   |
 
 Use `--no-modify-path` to leave shell profiles unchanged, `--no-rex-config` to install only the CLI, or override destinations with `--install-dir` and `--data-dir`.
 
@@ -68,6 +68,12 @@ The picker runs `res scan` before reading the cache by default. Configure asynch
 require("rex-sessionizer").setup({
   scan_before_list = false,
 })
+```
+
+Bind the picker to a key in your Rex keymap configuration:
+
+```lua
+rex.bind("cmd+s", "sessionizer")
 ```
 
 The cache is stored at `~/Library/Application Support/rex-sessionizer/projects.json`. Set `REX_SESSIONIZER_CACHE_FILE` to override it. Set `REX_SESSIONIZER_CONFIG_FILE` to override the TOML configuration path.
