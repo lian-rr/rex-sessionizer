@@ -2,6 +2,8 @@
 
 Rex Sessionizer provides the `res` CLI and a Rex Lua plugin for discovering project directories and opening them as Rex sessions.
 
+https://github.com/user-attachments/assets/febbe290-566f-4cfa-8458-560d3351fb3e
+
 ## Install
 
 Install the latest release with the CLIO-style curl installer:
