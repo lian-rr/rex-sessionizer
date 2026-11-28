@@ -5,6 +5,7 @@ M.scan_before_list = true
 M.cache_file = os.getenv("REX_SESSIONIZER_CACHE_FILE")
 M.config_file = os.getenv("REX_SESSIONIZER_CONFIG_FILE")
 M.res_command = os.getenv("REX_SESSIONIZER_BINARY") or "res"
+M._actions_registered = false
 
 local function home_directory()
   local home = os.getenv("HOME")
@@ -288,23 +289,55 @@ function M.open_picker()
   return M.pick_project()
 end
 
-if rex ~= nil and rex.action ~= nil then
-  rex.action({
-    name = "sessionizer",
-    title = "Sessionizer: Select Project",
-    description = "Select a cached project and open its session.",
-    category = "Sessionizer",
-    run = function()
-      return M.open_picker()
-    end,
-  })
-  rex.action({
-    name = "sessionizer_go",
-    title = "Sessionizer: Open Project",
-    description = "Open a configured project by path.",
-    category = "Sessionizer",
-    run = M.sessionizer_go,
-  })
+function M.setup(options)
+  if options ~= nil and type(options) ~= "table" then
+    error("rex-sessionizer: setup expects a table", 0)
+  end
+  local known = {
+    max_projects = true,
+    scan_before_list = true,
+    cache_file = true,
+    config_file = true,
+    res_command = true,
+  }
+  for name, value in pairs(options or {}) do
+    if not known[name] then
+      error("rex-sessionizer: unknown setup option " .. tostring(name), 0)
+    end
+    if name == "max_projects" and (type(value) ~= "number" or value < 1 or value % 1 ~= 0) then
+      error("rex-sessionizer: max_projects must be a positive integer", 0)
+    end
+    if name == "scan_before_list" and type(value) ~= "boolean" then
+      error("rex-sessionizer: scan_before_list must be a boolean", 0)
+    end
+    if (name == "cache_file" or name == "config_file" or name == "res_command") and type(value) ~= "string" then
+      error("rex-sessionizer: " .. name .. " must be a string", 0)
+    end
+    M[name] = value
+  end
+  if not M._actions_registered and rex ~= nil and rex.action ~= nil then
+    rex.action({
+      name = "sessionizer",
+      title = "Sessionizer: Select Project",
+      description = "Select a cached project and open its session.",
+      category = "Sessionizer",
+      run = function()
+        return M.open_picker()
+      end,
+    })
+    rex.action({
+      name = "sessionizer_go",
+      title = "Sessionizer: Open Project",
+      description = "Open a configured project by path.",
+      category = "Sessionizer",
+      args = { path = "string" },
+      run = M.sessionizer_go,
+    })
+    M._actions_registered = true
+  end
+  return M
 end
+
+M.setup()
 
 return M

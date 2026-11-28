@@ -36,6 +36,11 @@ local sessionizer = dofile("lua/rex-sessionizer/init.lua")
 
 assert(actions.sessionizer ~= nil)
 assert(actions.sessionizer_go ~= nil)
+assert(actions.sessionizer_go.args.path == "string")
+assert(sessionizer.setup({ scan_before_list = false, max_projects = 10 }) == sessionizer)
+assert(sessionizer.scan_before_list == false)
+assert(sessionizer.max_projects == 10)
+assert(sessionizer.setup({ scan_before_list = true, max_projects = 2000 }) == sessionizer)
 
 local result = sessionizer.scan()
 assert(result == scan_result)
